@@ -1,0 +1,190 @@
+﻿@layer theme, base, xyflow, components, utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@xyflow/react/dist/style.css" layer(xyflow);
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --radius: 0.625rem;
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --popover: var(--card);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: var(--card);
+  --secondary: oklch(0.274 0.006 286.033);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: var(--secondary);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.552 0.016 285.938);
+  --sidebar: var(--card);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+  html { @apply font-sans; }
+}
+
+.empty-grid,
+.login-board {
+  background-color: var(--background);
+  background-image: radial-gradient(circle, var(--color-zinc-800) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.login-board::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(ellipse at 56% 49%, var(--secondary), transparent 57%);
+}
+
+.login-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 370px;
+  height: 320px;
+  transform: translate(-50%, -50%);
+}
+
+.login-tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-zinc-700);
+  border-radius: 20px;
+  color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 18px 55px rgb(0 0 0 / 40%);
+}
+
+.login-tile svg { width: 38px; height: 38px; }
+.login-tile-one { top: 20px; left: 65px; width: 105px; height: 90px; transform: rotate(-9deg); }
+.login-tile-two { top: 108px; right: 20px; width: 115px; height: 94px; transform: rotate(9deg); }
+.login-tile-three { bottom: 18px; left: 55px; width: 140px; height: 75px; grid-auto-flow: column; padding: 13px; transform: rotate(-6deg); }
+.login-tile-three div { border-radius: 8px; width: 32px; height: 37px; background: var(--ring); }
+.login-tile-three div:nth-child(2) { background: var(--muted-foreground); }
+.login-tile-three div:nth-child(3) { background: var(--primary); }
+.login-line { position: absolute; height: 1px; width: 160px; background: var(--ring); }
+.login-line-one { top: 110px; left: 130px; transform: rotate(30deg); }
+.login-line-two { top: 204px; left: 140px; transform: rotate(-38deg); }
+
+.react-flow {
+  --xy-background-color: var(--background);
+  --xy-connectionline-stroke: var(--muted-foreground);
+  --xy-selection-background-color: var(--border);
+  --xy-selection-border: 1px solid var(--ring);
+}
+
+.react-flow__handle.mood-handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--muted-foreground);
+  border-radius: 50%;
+  background-color: var(--card);
+}
+
+.react-flow__handle.mood-handle:hover,
+.react-flow__handle.mood-handle.valid {
+  background-color: var(--primary);
+}
+
+.markdown-preview { overflow-wrap: anywhere; }
+.markdown-preview > * + * { margin-top: 0.65em; }
+.markdown-preview :is(h1, h2, h3) { font-size: 1.2em; font-weight: 650; }
+.markdown-preview ul { list-style: disc; padding-left: 1.4em; }
+.markdown-preview ol { list-style: decimal; padding-left: 1.4em; }
+.markdown-preview a { color: var(--primary); text-decoration: underline; }
+.markdown-preview :is(pre, code) { background: var(--background); border-radius: 0.25rem; }
+.markdown-preview pre { padding: 0.5rem; white-space: pre-wrap; }
+.markdown-preview :is(th, td) { border: 1px solid var(--border); padding: 0.25rem 0.5rem; }
+.markdown-preview blockquote { border-left: 2px solid var(--primary); padding-left: 0.75em; }
+
+.react-flow__node.dragging {
+  will-change: transform;
+}
+
+.react-flow__node.search-match .node-body {
+  outline: 3px solid var(--color-blue-400);
+  outline-offset: 3px;
+}
+
+.react-flow__node.neighbor:not(.search-match) .node-body {
+  outline: 2px solid var(--color-sky-400);
+  outline-offset: 2px;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--color-sky-400);
+}
+
+.react-flow__handle.mood-handle {
+  opacity: 0;
+  z-index: 5;
+}
+.react-flow__node:is(:hover, .selected, :focus-within) .mood-handle,
+.react-flow__handle.mood-handle:is(.connectingfrom, .connectingto, .valid),
+.react-flow:has(.react-flow__connection) .mood-handle {
+  opacity: 1;
+}
+.react-flow__resize-control.handle {
+  width: 9px;
+  height: 9px;
+  z-index: 4;
+}
+.react-flow__resize-control.line { z-index: 3; }
+
+.react-flow__handle.task-port {
+  width: 9px;
+  height: 9px;
+  border-width: 1px;
+  border-color: var(--color-sky-400);
+  opacity: .7;
+}
+.react-flow__handle.task-port.react-flow__handle-left { left: -7px; }
+.react-flow__handle.task-port.react-flow__handle-right { right: -7px; }
+
+.canvas-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+
+main[data-logo="true"] .canvas-toolbar {
+  padding-left: calc(1rem + 48px);
+}
+@media (min-width: 640px) {
+  main[data-logo="true"] .canvas-toolbar { padding-left: calc(1.5rem + 48px); }
+}

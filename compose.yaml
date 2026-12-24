@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      MOODBOARD_PASSWORD_HASH: ${MOODBOARD_PASSWORD_HASH:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      MOODBOARD_STORAGE: ${MOODBOARD_STORAGE:-local}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_DATABASE_URL: ${SUPABASE_DATABASE_URL:-}
+      SUPABASE_MOODBOARD_API: ${SUPABASE_MOODBOARD_API:-}
+      SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-moodboard-files}
+      DATA_DIR: /data
+      PORT: 4000
+    volumes:
+      - moodboard-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:4000
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  moodboard-data:

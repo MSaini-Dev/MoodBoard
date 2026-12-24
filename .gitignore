@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+backend/data/
+frontend/public/python/
+
+google-client.json
+client_secret_*.json
+drive-token.dat*
