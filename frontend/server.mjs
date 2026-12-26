@@ -29,6 +29,7 @@ const mime = new Map(Object.entries({
   ".map": "application/json",
   ".wasm": "application/wasm",
   ".zip": "application/zip",
+  ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
 }))
 

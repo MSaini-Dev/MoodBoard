@@ -2,7 +2,7 @@ import { useSync } from "./SyncManager"
 import { CloudDownload, RefreshCw, Settings2 } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import type { FormEvent } from "react"
-import { ArrowRight, Asterisk, PanelLeftClose, CircleHelp, LayoutGrid, LockKeyhole, LogOut, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
+import { ArrowRight, PanelLeftClose, CircleHelp, LayoutGrid, LockKeyhole, LogOut, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -19,7 +19,7 @@ const Canvas = lazy(() => import("./Canvas"))
 
 function Brand() {
   return <div className="flex items-center gap-2.5">
-    <span className="grid size-9 place-items-center rounded-[11px] bg-primary text-primary-foreground"><Asterisk className="size-6" strokeWidth={2.5} /></span>
+    <span className="grid size-9 place-items-center rounded-[11px] bg-primary text-primary-foreground"><img src="/logo.svg" alt="" className="size-9 invert" /></span>
     <span className="text-[17px] font-semibold tracking-tight">Moodboard</span>
   </div>
 }
@@ -71,7 +71,7 @@ function SignIn({ signedIn, setup }: { signedIn: () => void; setup: boolean }) {
     <div aria-hidden="true" className="login-board relative m-3 hidden overflow-hidden rounded-3xl border lg:block">
       <div className="login-orbit">
         <div className="login-line login-line-one" /><div className="login-line login-line-two" />
-        <div className="login-tile login-tile-one"><Asterisk /></div>
+        <div className="login-tile login-tile-one"><img src="/logo.svg" alt="" className="size-14" /></div>
         <div className="login-tile login-tile-two"><LayoutGrid /></div>
         <div className="login-tile login-tile-three"><div /><div /><div /></div>
       </div>
@@ -220,7 +220,7 @@ function Workspace({ logout }: { logout?: () => Promise<void> }) {
       {showLogo && <Button size="icon" className="absolute top-4 left-4 z-20 size-9 rounded-[11px] shadow-sm sm:top-6 sm:left-6"
         title="Show sidebar" aria-label="Show sidebar" aria-controls="workspace-sidebar"
         aria-expanded={mobile && drawerOpen} onClick={toggleSidebar}>
-        <Asterisk className="size-6" strokeWidth={2.5} />
+        <img src="/logo.svg" alt="" className="size-9 invert" />
       </Button>}
       {selected ? <Suspense fallback={<div className="empty-grid grid flex-1 place-items-center text-sm text-muted-foreground">Opening canvas…</div>}>
         <Canvas key={selected.id + retry} space={selected} />
