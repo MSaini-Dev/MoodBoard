@@ -153,9 +153,8 @@
   opacity: 0;
   z-index: 5;
 }
-.react-flow__node:is(:hover, .selected, :focus-within) .mood-handle,
-.react-flow__handle.mood-handle:is(.connectingfrom, .connectingto, .valid),
-.react-flow:has(.react-flow__connection) .mood-handle {
+.react-flow__node:hover > .mood-handle,
+.task-row:hover > .task-port {
   opacity: 1;
 }
 .react-flow__resize-control.handle {
@@ -165,15 +164,16 @@
 }
 .react-flow__resize-control.line { z-index: 3; }
 
+.task-row {
+  --task-border: color-mix(in oklch, var(--muted-foreground) 35%, var(--card));
+  border-color: var(--task-border);
+}
 .react-flow__handle.task-port {
   width: 9px;
   height: 9px;
   border-width: 1px;
-  border-color: var(--color-sky-400);
-  opacity: .7;
+  border-color: var(--task-border);
 }
-.react-flow__handle.task-port.react-flow__handle-left { left: -7px; }
-.react-flow__handle.task-port.react-flow__handle-right { right: -7px; }
 
 .canvas-label {
   max-width: 100%;

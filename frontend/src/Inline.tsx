@@ -95,10 +95,9 @@ export function InlineRows({ node, save }: { node: BoardNode; save: Save }) {
       <span className="break-all text-muted-foreground">{pair.key}</span>
       <span className="whitespace-pre-wrap break-all">{pair.value}</span>{pencil(pair.id, pair.key)}
     </div>)}
-    {groups.map(group => <div key={group} className="grid gap-0.5">
+    {groups.map(group => <div key={group} className={type === "todo" ? "grid min-w-0 gap-1.5" : "grid gap-0.5"}>
       {group && <p className="text-[10px] text-muted-foreground uppercase">{group}</p>}
-      {items.filter(item => item.category === group).map(item => <div key={item.id} className="relative flex items-center gap-2 py-0.5 text-xs">
-        
+      {items.filter(item => item.category === group).map(item => <div key={item.id} className={`relative flex min-w-0 items-center gap-2 text-xs ${type === "todo" ? "task-row rounded-lg border bg-muted/50 px-2.5 py-1" : "py-0.5"}`}>
         {type === "todo" && <>
           <Handle type="target" id={item.id} position={Position.Left} className="mood-handle task-port" title={`Connect to ${item.text}`} />
           <Handle type="source" id={item.id} position={Position.Right} className="mood-handle task-port" title={`Connect ${item.text} to another node or task`} />

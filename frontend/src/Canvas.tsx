@@ -51,7 +51,7 @@ function NodePreview({ node }: { node: BoardNode }) {
   const rows = ["apps", "todo", "list", "pairs"].includes(type)
   return <div className="grid gap-2">
     {video && <video src={fileUrl(video.id)} controls preload="none" className="nodrag nopan w-full rounded-md" />}
-    {type === "todo" && <h2 className="border-b pb-2 text-sm font-semibold break-words">{node.title}</h2>}
+    {type === "todo" && <h2 className="sticky -top-3 z-10 -mt-3 border-b bg-card pt-3 pb-2 text-sm font-semibold break-words">{node.title}</h2>}
     {rows && <InlineRows node={node} save={commit} />}
     {(type === "markdown" || type === "code") && content.text && <pre className="whitespace-pre-wrap break-words rounded-md bg-background/70 p-2 text-[11px] leading-relaxed">{content.text.slice(0, 450)}</pre>}
     {type === "notebook" && content.text && <span className="break-words text-sm">{node.title} (.ipynb)</span>}
@@ -89,7 +89,7 @@ const MoodNode = memo(function MoodNode({ data, selected }: NodeProps<FlowNode>)
   const picker = useRef<HTMLInputElement>(null)
   const refresh = useUpdateNodeInternals()
   const todo = data.type === "todo"
-  const portStyle = todo ? { top: "calc(100% - 28px)" } : undefined
+  const portStyle = todo ? { top: "1.4375rem" } : undefined
   useEffect(() => {
     const input = picker.current
     if (!input || !color) return
