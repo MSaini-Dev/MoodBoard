@@ -33,6 +33,7 @@ const kinds = Object.entries(nodeTypes) as [NodeKind, (typeof nodeTypes)[NodeKin
 const edgeStyle = { stroke: "#a1a1aa", strokeWidth: 1.7 }
 const flowEdge = (edge: BoardEdge): Edge => ({
   sourceHandle: "node", targetHandle: "node", ...edge, type: "default", style: edgeStyle,
+  zIndex: 1001, // Keep arrows above cards even when React Flow raises a selected node to 1000.
   markerEnd: { type: MarkerType.ArrowClosed, color: edgeStyle.stroke, width: 16, height: 16 },
 })
 const flowNode = (node: BoardNode): FlowNode => ({
